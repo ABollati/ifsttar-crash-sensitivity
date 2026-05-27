@@ -4,7 +4,7 @@
 ![Method](https://img.shields.io/badge/Method-Kriging%20%2B%20Sobol-orange)
 ![Institution](https://img.shields.io/badge/Institution-ECL%20%2F%20IFSTTAR-lightgrey)
 
-Academic project conducted at **École Centrale de Lyon** in collaboration with **IFSTTAR** (now Université Gustave Eiffel), March 2021.
+Academic project conducted with Manon Bourgade at **École Centrale de Lyon** in collaboration with **IFSTTAR** (Université Gustave Eiffel), March 2021.
 
 The goal is to perform a **global sensitivity analysis** of a numerical car crash simulation, studying how the choice of input distribution affects the variance of the output variables.
 
@@ -128,7 +128,8 @@ This shows that the choice of input distribution is not neutral, especially for 
 | | |
 |---|---|
 | Institution | École Centrale de Lyon |
-| Partner | IFSTTAR (now Université Gustave Eiffel) |
+| Partner Student | Manon Bourgade |
+| Academic Partner | IFSTTAR (Université Gustave Eiffel) |
 | Supervisors (ECL) | Céline Helbert, Christophette Blanchet |
 | Supervisors (IFSTTAR) | Éric Jacquelin, Denis Brizard |
 | Date | March 2021 |
