@@ -6,6 +6,8 @@
 
 Academic project conducted with Manon Bourgade at **École Centrale de Lyon** in collaboration with **IFSTTAR** (Université Gustave Eiffel), March 2021.
 
+> **Contributions** — A. Bollati: methodological framing (metamodel selection protocol, sensitivity analysis design, interpretation of results). M. Bourgade: R implementation (`DiceKriging`, `sensitivity`). Report co-written.
+
 The goal is to perform a **global sensitivity analysis** of a numerical car crash simulation, studying how the choice of input distribution affects the variance of the output variables.
 
 The full report (in French) is available here: [Rapport_Projet_ECL_IFSTTAR.pdf](./Rapport_Projet_ECL_IFSTTAR.pdf)
@@ -117,9 +119,21 @@ This shows that the choice of input distribution is not neutral, especially for 
 
 ## Key takeaways
 
-- For **energy absorption**, controlling $m_I$ is critical — it drives nearly all output variance.
+- **The sensitivity structure is distribution-dependent.** Two input distributions with identical mean and variance (uniform vs. truncated normal) yield different conclusions for contact force, while internal energy remains robust. The choice of input distribution is an assumption the data does not determine — and it propagates to the output.
 - For **contact force**, reducing uncertainty on $c_\sigma$ (stress coefficient) would have the greatest impact on simulation precision.
-- The sensitivity structure is **distribution-dependent** for contact force but robust for internal energy.
+- For **energy absorption**, controlling $m_I$ is critical — it drives nearly all output variance.
+
+---
+
+## Why this matters beyond crash simulation
+
+The distribution-dependence result is a **model risk** finding, not a mechanical one.
+
+A variance-based sensitivity analysis answers "which inputs drive the uncertainty of my output?" — but the answer itself depends on how the inputs are assumed to be distributed. Here, holding mean and variance fixed and changing only the distributional shape was enough to alter which variable dominates $f(t)$.
+
+The same failure mode appears in any risk model whose inputs are assumed rather than observed. In insurance pricing, a loss model calibrated on a historical period carries an implicit assumption that the mechanism generating losses has not changed. When it has — climate-driven perils are the current example — the model remains internally valid while producing an answer for a world that no longer exists.
+
+Quantifying uncertainty is therefore not sufficient. One also has to quantify how sensitive the answer is to the assumptions that were never tested against data.
 
 ---
 
